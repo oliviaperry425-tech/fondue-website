@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b2734">
+<meta name="description" content="Fondue — molten cheese bread bowls, chocolate-smothered strawberries, and fresh fruit, cheese and veggie pairings. Every day is an occasion.">
+<title>Fondue — Every Day Is an Occasion</title>
+<style>.door-intro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:var(--cream);animation:door-intro-fade .5s ease 2.6s forwards}
+.door-stage{position:relative;width:min(100vw,77.3vh);height:min(100vh,129.4vw);perspective:1400px}
+.door-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+.door-panel{position:absolute;inset:0;background:url("assets/fondue-door.png") center/100% 100% no-repeat;clip-path:polygon(24.3% 4.5%,76.9% 4.5%,76.9% 77%,24.3% 77%);transform-origin:24.3% 40.75%;animation:door-swing-open 1.5s cubic-bezier(.7,0,.2,1) .1s forwards}
+@keyframes door-swing-open{to{transform:rotateY(-100deg)}}
+@keyframes door-intro-fade{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.door-intro{display:none!important}}
+:root {
+  --plum:#4b2734; --plum-deep:#311720; --mauve:#8b6c73; --cream:#fff8e9;
+  --butter:#f5e7b2; --gold:#d8b85f; --ink:#32232a; --rose:#c96d70;
+  --serif: Georgia, "Times New Roman", serif; --sans: "Trebuchet MS", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+img{display:block;max-width:100%}
+.topbar{background:var(--plum-deep);color:var(--butter);text-align:center;padding:.55rem 1rem;font-size:.73rem;letter-spacing:.19em;text-transform:uppercase}
+header{background:var(--plum);color:var(--cream);padding:1.2rem 5vw 1rem;border-bottom:1px solid #a98963}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+.wordmark{font-family:var(--serif);font-style:italic;font-weight:bold;color:var(--butter);font-size:clamp(2.3rem,5vw,4.1rem);line-height:1;letter-spacing:-.04em;text-decoration:none;text-shadow:2px 3px 0 #2b1520}
+.wordmark small{display:block;font: .58rem var(--sans);font-style:normal;letter-spacing:.23em;text-transform:uppercase;text-align:center;margin-top:.45rem;color:var(--cream)}
+nav{display:flex;gap:1.4rem;flex-wrap:wrap;justify-content:flex-end}
+nav a{text-decoration:none;font-size:.85rem;letter-spacing:.06em}
+nav a:hover{color:var(--gold)}
+.hero{background:var(--plum);color:var(--cream);position:relative;overflow:hidden}
+.hero-inner{max-width:1180px;margin:auto;padding:4rem 5vw 5rem;display:grid;grid-template-columns:1fr .9fr;align-items:center;gap:3rem}
+.eyebrow{color:var(--gold);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;font-weight:bold}
+h1,h2,h3{font-family:var(--serif);font-weight:normal;line-height:1.05}
+h1{font-size:clamp(3.4rem,7vw,6.6rem);letter-spacing:-.045em;margin:.75rem 0 1rem;color:var(--butter)}
+.hero p{font-size:1.08rem;max-width:32rem;color:#f4e9df}
+.hero-art{position:relative}
+.hero-art img{width:100%;max-height:550px;object-fit:contain;object-position:center;border:1px solid #d5b66c;box-shadow:14px 14px 0 #6d4551}
+.hero-note{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--butter);margin-top:1.2rem}
+.btn{display:inline-block;background:var(--gold);color:var(--plum-deep);text-decoration:none;padding:.9rem 1.25rem;margin-top:1rem;font-size:.8rem;font-weight:bold;text-transform:uppercase;letter-spacing:.12em;border:1px solid var(--gold);transition:.2s}
+.btn:hover{background:var(--cream);border-color:var(--cream)}
+section{padding:5rem 5vw}
+.section-inner{max-width:1120px;margin:auto}
+.section-head{text-align:center;max-width:680px;margin:0 auto 2.7rem}
+.section-head .eyebrow{color:var(--mauve)}
+h2{font-size:clamp(2.4rem,4.7vw,4.2rem);color:var(--plum);margin:.55rem 0 1rem}
+.section-head p{color:#66545b;margin:0}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.menu-card{background:#fffdf6;border:1px solid #e4d6c3}
+.menu-card img{width:100%;height:255px;object-fit:contain;object-position:center}
+.menu-card .card-copy{padding:1.4rem}
+.menu-card h3{font-size:1.75rem;color:var(--plum);margin:0 0 .65rem}
+.menu-card p{font-size:.93rem;color:#68555d;margin:0}
+.tag{display:inline-block;margin-top:1rem;color:var(--plum);font-size:.68rem;text-transform:uppercase;letter-spacing:.15em;border-bottom:1px solid var(--gold);padding-bottom:.25rem}
+.menu-foot{text-align:center;color:#705c63;margin-top:2rem;font-family:var(--serif);font-style:italic}
+.story{background:#efe2d5}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.story-grid img{width:100%;max-height:550px;object-fit:contain;border:8px solid var(--cream);outline:1px solid #cbb58e}
+.story h2{margin-top:.6rem}
+.story p{color:#5c4b50}
+.values{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem;margin-top:2rem}
+.value{border-top:1px solid #c7a95f;padding-top:.9rem}
+.value h3{font-size:1.35rem;color:var(--plum);margin:0 0 .35rem}
+.value p{font-size:.9rem;margin:0}
+.experience{background:var(--plum);color:var(--cream);text-align:center}
+.experience h2{color:var(--butter)}
+.experience p{max-width:680px;margin:0 auto;color:#f3e6df}
+.experience .btn{margin-top:1.5rem}
+footer{background:var(--plum-deep);color:var(--cream);padding:2.5rem 5vw;text-align:center}
+.footer-logo{font-family:var(--serif);font-style:italic;font-size:2.2rem;color:var(--butter)}
+footer p{font-size:.8rem;color:#d8c3c5}
+.disclaimer{font-size:.72rem;color:#bfaeb1;margin-top:1.5rem}
+@media(max-width:760px){
+ .nav{flex-direction:column;gap:1.2rem}
+ nav{justify-content:center;gap:1rem}
+ .hero-inner{grid-template-columns:1fr;padding-top:3rem;gap:2rem}
+ .hero-art{max-width:520px;margin:auto}
+ .hero-art img{max-height:420px}
+ section{padding:3.5rem 6vw}
+ .menu-grid{grid-template-columns:1fr}
+ .menu-card img{height:280px}
+ .story-grid{grid-template-columns:1fr;gap:2rem}
+ .story-grid img{max-height:380px}
+ .values{gap:1rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.door-stage::after{content:"";position:absolute;z-index:1;left:24.3%;top:4.5%;width:52.6%;height:72.5%;background:#fff url("assets/fondue-welcome.png") center/contain no-repeat;opacity:0;animation:door-reveal-appear .5s ease 1.65s forwards}
+.door-panel{z-index:2}
+@keyframes door-reveal-appear{to{opacity:1}}
+</style>
+</head>
+<body><div class="door-intro" aria-hidden="true"><div class="door-stage"><img class="door-scene" src="assets/fondue-door.png" alt=""><div class="door-panel"></div></div></div>
+<div class="topbar">Wishing you a warm welcome · Made for little celebrations</div>
+<header>
+  <div class="nav">
+    <a class="wordmark" href="#home" aria-label="Fondue home">Fondue<small>Molten cheese · bread bowls</small></a>
+    <nav aria-label="Main navigation">
+      <a href="#menu">The Menu</a><a href="#story">Our Feeling</a><a href="#values">What Matters</a><a href="#visit">Find Us</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Every day is an occasion</div>
+      <h1>A little dip.<br>A lot of joy.</h1>
+      <p>Bubbling cheese in a warm, crusty bread bowl. Ripe strawberries wrapped in glossy chocolate. Fresh things to dip, share, or keep all to yourself.</p>
+      <a class="btn" href="#menu">Meet the menu</a>
+      <div class="hero-note">Simple food. A tiny celebration.</div>
+    </div>
+    <div class="hero-art"><img src="assets/fondue-hero.png" alt="Guests sharing fondue"></div>
+  </div>
+</section>
+<section id="menu">
+  <div class="section-inner">
+    <div class="section-head">
+      <div class="eyebrow">The good stuff</div>
+      <h2>Made for dipping.</h2>
+      <p>A focused menu built around familiar ingredients, rich flavors, and a little everyday indulgence.</p>
+    </div>
+    <div class="menu-grid">
+      <article class="menu-card">
+        <img src="assets/cheese-fondue.jpg" alt="Cheese fondue served in a bread bowl">
+        <div class="card-copy"><h3>Molten Cheese Bread Bowls</h3><p>Choose Wisconsin Cheddar with garlic and a lager-inspired note, or Classic Alpine with Gruyère, Raclette, Fontina, white wine, garlic, and nutmeg. Served with seasonal fruit and vegetables.</p><span class="tag">Warm · Savory · Comforting</span></div>
+      </article>
+      <article class="menu-card">
+        <img src="assets/chocolate-strawberries.jpg" alt="Fresh strawberries smothered in chocolate">
+        <div class="card-copy"><h3>Chocolate-Smothered Strawberries</h3><p>Ripe strawberries and glossy chocolate in an easy-to-carry cup: a simple, joyful treat for a stroll through the market.</p><span class="tag">Fresh · Sweet · On the go</span></div>
+      </article>
+      <article class="menu-card">
+        <img src="assets/fruit-cheese-board.jpg" alt="An assortment of fruit and artisanal cheeses">
+        <div class="card-copy"><h3>Fruit, Cheese & Veggie Garden</h3><p>Seasonal produce, artisanal cheeses, dried fruit, and locally made jam—or crisp seasonal vegetables with hummus. A fresh counterpoint to the indulgence.</p><span class="tag">Seasonal · Colorful · Shareable</span></div>
+      </article>
+    </div>
+    <p class="menu-foot">Seasonal pairings may change with what’s fresh and lovely.</p>
+  </div>
+</section>
+<section class="story" id="story">
+  <div class="section-inner story-grid">
+    <img src="assets/brand-values.jpg" alt="Fondue brand artwork inspired by a welcoming, candlelit table">
+    <div>
+      <div class="eyebrow">A note from Olivia</div>
+      <h2>Food can be a tiny celebration.</h2>
+      <p>I’ve spent years feeding people around long tables, with everyone eventually gathering in the kitchen. Fondue brings that same feeling to a simple market stop: warm food, generous portions, and something worth slowing down for.</p>
+      <p>Our goal is to make a familiar pleasure feel special without making it complicated. Whether you’re taking a quick lunch break or sharing a treat with someone, you’re welcome here.</p>
+      <div class="values" id="values">
+        <div class="value"><h3>Quality</h3><p>Fresh bread, real cheese, and ripe fruit.</p></div>
+        <div class="value"><h3>Warmth</h3><p>A friendly welcome with every order.</p></div>
+        <div class="value"><h3>Comfort</h3><p>Cozy flavors made easy to enjoy.</p></div>
+        <div class="value"><h3>Generosity</h3><p>A treat that feels like a little occasion.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="experience" id="visit">
+  <div class="section-inner">
+    <div class="eyebrow">Come as you are</div>
+    <h2>Every day is an occasion.</h2>
+    <p>We’re looking for the right home for Fondue. Follow along for opening updates, seasonal pairings, and a first look at what’s melting.</p>
+    <a class="btn" href="mailto:hello@fondue.example?subject=Fondue%20Opening%20Updates">Get in touch</a>
+    <p class="disclaimer">Location, opening date, contact details, and final menu pricing will be added once confirmed.</p>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="footer-logo">Fondue</div>
+  <p>Molten cheese · chocolate strawberries · fresh seasonal pairings</p>
+  <p>Made with warmth in Philadelphia.</p>
+  <p class="disclaimer">Website concept preview. Replace placeholder contact details and update location and hours before publishing.</p>
+</footer>
+</body>
+</html>
